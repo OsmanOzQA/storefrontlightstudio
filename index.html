@@ -1,0 +1,2538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storefront Light Studio — Promotional visuals for local businesses</title>
+    <meta
+      name="description"
+      content="We turn the product photos independent local businesses already have into polished promotional images and short vertical videos for Instagram, websites, menus, and ads."
+    />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Storefront Light Studio" />
+    <meta property="og:url" content="https://storefrontlight.com/" />
+    <meta property="og:title" content="Storefront Light Studio — Promotional visuals for local businesses" />
+    <meta
+      property="og:description"
+      content="Polished promotional images and short vertical videos for independent local businesses in the US, made from the product photos you already have."
+    />
+    <meta property="og:image" content="img/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Storefront Light Studio — Promotional visuals for local businesses" />
+    <meta
+      name="twitter:description"
+      content="Turn your existing product photos into scroll-stopping promotional images and short vertical videos. Delivered in 2 business days."
+    />
+    <meta name="twitter:image" content="img/hero.jpg" />
+
+    <!-- Inline SVG favicon: rising half sun over a horizon line -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f140e'/%3E%3Cpath d='M8.5 20.5a7.5 7.5 0 0 1 15 0Z' fill='%23f2a93b'/%3E%3Cline x1='5' y1='22.5' x2='27' y2='22.5' stroke='%23f2a93b' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Fraunces (headings) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         Storefront Light Studio — Design Tokens & Theme
+         Light & Dark mode via prefers-color-scheme
+         ===================================================================== */
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #faf7f2;
+        --surface: #ffffff;
+        --surface-muted: #f5f0e8;
+        --text: #1f140e;
+        --text-muted: #5a4b42;
+        --border: rgba(31, 20, 14, 0.12);
+        --border-strong: rgba(31, 20, 14, 0.22);
+
+        --dark-bg: #1f140e;
+        --dark-surface: #2a1c14;
+        --dark-surface-raised: #332218;
+        --dark-text: #faf5ee;
+        --dark-text-muted: #cbbdb1;
+        --dark-border: rgba(250, 245, 238, 0.14);
+
+        --accent: #f2a93b;
+        --accent-hover: #df9624;
+        --accent-ink: #1f140e;
+        --accent-text: #945600;
+
+        --header-bg: rgba(255, 255, 255, 0.92);
+        --shadow-soft: 0 12px 32px rgba(31, 20, 14, 0.08);
+        --shadow-media: 0 18px 44px rgba(31, 20, 14, 0.14);
+
+        --radius-media: 16px;
+        --radius-card: 16px;
+        --radius-btn: 10px;
+        --max-width: 1240px;
+
+        --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #160e0a;
+          --bg-soft: #1f140e;
+          --surface: #241811;
+          --surface-muted: #2c1e15;
+          --text: #faf5ee;
+          --text-muted: #cabcb0;
+          --border: rgba(250, 245, 238, 0.12);
+          --border-strong: rgba(250, 245, 238, 0.24);
+
+          --dark-bg: #100906;
+          --dark-surface: #1b110c;
+          --dark-surface-raised: #241710;
+          --dark-text: #faf5ee;
+          --dark-text-muted: #cabcb0;
+          --dark-border: rgba(250, 245, 238, 0.14);
+
+          --accent-text: #f2a93b;
+          --header-bg: rgba(22, 14, 10, 0.92);
+          --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.32);
+          --shadow-media: 0 20px 48px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      /* =====================================================================
+         Base & Reset
+         ===================================================================== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text);
+        background-color: var(--bg);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          letter-spacing: 0.006em;
+        }
+      }
+
+      img,
+      video,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 12px 18px;
+        background: var(--dark-bg);
+        color: var(--dark-text);
+        border-radius: var(--radius-btn);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .skip-link:focus {
+        top: 16px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--max-width);
+        margin-inline: auto;
+        padding-inline: 20px;
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          padding-inline: 32px;
+        }
+      }
+
+      .section {
+        padding-block: 68px;
+      }
+
+      section[id] {
+        scroll-margin-top: 76px;
+      }
+
+      @media (min-width: 960px) {
+        .section {
+          padding-block: 104px;
+        }
+      }
+
+      .section-soft {
+        background-color: var(--bg-soft);
+      }
+
+      .section-dark {
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+      }
+
+      .section-gold {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+        text-wrap: balance;
+        font-optical-sizing: auto;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+      }
+
+      h2 {
+        font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      }
+
+      h3 {
+        font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+        line-height: 1.25;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .lead {
+        font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+        line-height: 1.65;
+        color: var(--text-muted);
+        max-width: 58ch;
+      }
+
+      .section-dark .lead {
+        color: var(--dark-text-muted);
+      }
+
+      .section-header {
+        margin-bottom: 40px;
+        max-width: 700px;
+      }
+
+      @media (min-width: 960px) {
+        .section-header {
+          margin-bottom: 52px;
+        }
+      }
+
+      .section-header p {
+        margin-top: 14px;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* =====================================================================
+         Buttons
+         ===================================================================== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 12px 24px;
+        border-radius: var(--radius-btn);
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease), color 160ms var(--ease),
+          transform 160ms var(--ease), border-color 160ms var(--ease);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .btn-dark {
+        background-color: var(--accent-ink);
+        color: #faf5ee;
+      }
+
+      .btn-dark:hover {
+        background-color: #322118;
+      }
+
+      .btn-dark:focus-visible {
+        outline-color: var(--accent-ink);
+      }
+
+      .btn-outline-dark {
+        background-color: transparent;
+        color: var(--dark-text);
+        border-color: var(--dark-border);
+      }
+
+      .btn-outline-dark:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* =====================================================================
+         1. Sticky Header (3-Zone Top Bar)
+         ===================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: var(--header-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 64px;
+        padding-block: 10px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        min-height: 44px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .nav-desktop {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-desktop a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        text-decoration: none;
+        padding-block: 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        position: relative;
+        transition: color 150ms var(--ease);
+      }
+
+      .nav-desktop a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 6px;
+        height: 1.5px;
+        background-color: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms var(--ease);
+      }
+
+      .nav-desktop a:hover,
+      .nav-desktop a:focus-visible {
+        color: var(--text);
+      }
+
+      .nav-desktop a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .header-cta {
+        display: none;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+      }
+
+      @media (min-width: 520px) {
+        .header-cta {
+          display: inline-flex;
+        }
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-btn);
+        cursor: pointer;
+        color: var(--text);
+        transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+      }
+
+      .menu-toggle:hover {
+        border-color: var(--border-strong);
+        background-color: var(--surface-muted);
+      }
+
+      @media (min-width: 960px) {
+        .nav-desktop {
+          display: flex;
+        }
+        .header-cta {
+          display: inline-flex;
+        }
+        .menu-toggle {
+          display: none;
+        }
+      }
+
+      .mobile-nav {
+        border-top: 1px solid var(--border);
+        background-color: var(--bg);
+        padding: 16px 20px 24px;
+      }
+
+      .mobile-nav[hidden] {
+        display: none;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-nav-list a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 4px;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mobile-nav-cta {
+        margin-top: 16px;
+        width: 100%;
+      }
+
+      /* =====================================================================
+         2. Hero
+         ===================================================================== */
+      .hero {
+        padding-block: 44px 68px;
+      }
+
+      @media (min-width: 960px) {
+        .hero {
+          padding-block: 72px 96px;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      @media (min-width: 960px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: 56px;
+          align-items: stretch;
+        }
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+      }
+
+      .hero-subline {
+        margin-top: 20px;
+        font-size: clamp(1.02rem, 1.25vw, 1.14rem);
+        line-height: 1.65;
+        color: var(--text-muted);
+        max-width: 52ch;
+      }
+
+      .hero-bullets {
+        list-style: none;
+        margin: 28px 0 0;
+        padding: 24px 0 0;
+        border-top: 1px solid var(--border);
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero-bullets li {
+        position: relative;
+        padding-left: 20px;
+        font-size: 0.96rem;
+        color: var(--text);
+      }
+
+      .hero-bullets li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 10px;
+        height: 2px;
+        background-color: var(--accent);
+      }
+
+      .hero-actions {
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .hero-email {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+      }
+
+      .hero-email a {
+        color: var(--text);
+        text-decoration: underline;
+        text-decoration-color: var(--border-strong);
+        text-underline-offset: 3px;
+        font-weight: 500;
+      }
+
+      .hero-email a:hover {
+        text-decoration-color: var(--accent);
+      }
+
+      .hero-media {
+        position: relative;
+        border-radius: var(--radius-media);
+        overflow: hidden;
+        background: linear-gradient(145deg, #2d1e15 0%, #5b3b24 55%, #b3732c 100%);
+        aspect-ratio: 4 / 3;
+        box-shadow: var(--shadow-media);
+        min-width: 0;
+      }
+
+      @media (min-width: 960px) {
+        .hero-media {
+          aspect-ratio: auto;
+          min-height: 520px;
+          height: 100%;
+        }
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* =====================================================================
+         3. Who We Work With
+         ===================================================================== */
+      .sector-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 560px) {
+        .sector-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .sector-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
+        }
+      }
+
+      .sector-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .sector-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.18rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .sector-card p {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+      }
+
+      /* =====================================================================
+         4. Concept Work Gallery + Lightbox
+         ===================================================================== */
+      .concept-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding: 16px 20px;
+        margin-bottom: 28px;
+        border-radius: 12px;
+        background-color: var(--surface-muted);
+        border: 1px solid var(--border);
+      }
+
+      .concept-banner strong {
+        font-weight: 600;
+        color: var(--text);
+        font-size: 0.96rem;
+      }
+
+      .concept-banner span {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .brand-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+      }
+
+      .brand-tab {
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: var(--radius-btn);
+        border: 1px solid var(--border);
+        background-color: transparent;
+        color: var(--text-muted);
+        font-size: 0.94rem;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease), color 150ms var(--ease),
+          border-color 150ms var(--ease);
+      }
+
+      .brand-tab:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .brand-tab[aria-selected='true'] {
+        background-color: var(--dark-bg);
+        border-color: var(--dark-bg);
+        color: var(--dark-text);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .brand-tab[aria-selected='true'] {
+          background-color: var(--accent);
+          border-color: var(--accent);
+          color: var(--accent-ink);
+        }
+      }
+
+      .brand-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 20px;
+        margin-bottom: 20px;
+      }
+
+      .brand-meta-title {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .brand-meta-note {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      /* 5-image mixed mosaic (tall + square + wide) */
+      .mosaic {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      @media (min-width: 860px) {
+        .mosaic {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          grid-auto-rows: 245px;
+          gap: 16px;
+        }
+      }
+
+      @media (min-width: 1120px) {
+        .mosaic {
+          grid-auto-rows: 270px;
+        }
+      }
+
+      .mosaic-tile {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-media);
+        overflow: hidden;
+        background: linear-gradient(145deg, #2d1e15 0%, #563722 65%, #8a5b2e 100%);
+        cursor: pointer;
+        text-align: left;
+        aspect-ratio: 1 / 1;
+      }
+
+      .mosaic-tile[data-slot='0'] {
+        grid-column: span 2;
+        aspect-ratio: 4 / 3;
+      }
+
+      @media (min-width: 860px) {
+        .mosaic-tile {
+          aspect-ratio: auto;
+          height: 100%;
+        }
+        /* Tall anchor tile */
+        .mosaic-tile[data-slot='0'] {
+          grid-column: span 4;
+          grid-row: span 2;
+          aspect-ratio: auto;
+        }
+        /* Square tile */
+        .mosaic-tile[data-slot='1'] {
+          grid-column: span 3;
+          grid-row: span 1;
+        }
+        /* Wide tile */
+        .mosaic-tile[data-slot='2'] {
+          grid-column: span 5;
+          grid-row: span 1;
+        }
+        /* Wide tile */
+        .mosaic-tile[data-slot='3'] {
+          grid-column: span 5;
+          grid-row: span 1;
+        }
+        /* Square tile */
+        .mosaic-tile[data-slot='4'] {
+          grid-column: span 3;
+          grid-row: span 1;
+        }
+      }
+
+      .mosaic-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 320ms var(--ease);
+      }
+
+      .mosaic-tile:hover img,
+      .mosaic-tile:focus-visible img {
+        transform: scale(1.03);
+      }
+
+      .mosaic-caption {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        padding: 36px 16px 14px;
+        background: linear-gradient(
+          to top,
+          rgba(18, 11, 7, 0.82) 0%,
+          rgba(18, 11, 7, 0.36) 55%,
+          rgba(18, 11, 7, 0) 100%
+        );
+        color: #faf5ee;
+        font-size: 0.88rem;
+        font-weight: 500;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .mosaic-zoom-cue {
+        font-size: 0.78rem;
+        color: rgba(250, 245, 238, 0.8);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Lightbox Modal */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background-color: rgba(16, 10, 7, 0.92);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .lightbox[hidden] {
+        display: none;
+      }
+
+      .lightbox-dialog {
+        width: 100%;
+        max-width: 980px;
+        max-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        color: #faf5ee;
+      }
+
+      .lightbox-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .lightbox-meta {
+        font-size: 0.9rem;
+        color: #d6c8bc;
+      }
+
+      .lightbox-meta strong {
+        color: #faf5ee;
+        font-weight: 600;
+      }
+
+      .lightbox-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .lightbox-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(250, 245, 238, 0.1);
+        border: 1px solid rgba(250, 245, 238, 0.22);
+        border-radius: var(--radius-btn);
+        color: #faf5ee;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+      }
+
+      .lightbox-btn:hover {
+        background-color: rgba(250, 245, 238, 0.2);
+        border-color: var(--accent);
+      }
+
+      .lightbox-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        max-height: calc(92vh - 120px);
+      }
+
+      .lightbox-stage img {
+        max-width: 100%;
+        max-height: calc(92vh - 128px);
+        width: auto;
+        height: auto;
+        border-radius: var(--radius-media);
+        object-fit: contain;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      }
+
+      .lightbox-caption {
+        font-size: 0.95rem;
+        color: #e6dbd1;
+        text-align: center;
+      }
+
+      /* =====================================================================
+         5. Video Section
+         ===================================================================== */
+      .video-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (min-width: 860px) {
+        .video-grid {
+          grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+          gap: 64px;
+        }
+      }
+
+      @media (min-width: 1080px) {
+        .video-grid {
+          grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+          gap: 80px;
+        }
+      }
+
+      .video-column {
+        width: 100%;
+        max-width: 340px;
+        margin-inline: auto;
+      }
+
+      @media (min-width: 860px) {
+        .video-column {
+          max-width: none;
+          margin-inline: 0;
+        }
+      }
+
+      .video-frame {
+        border-radius: var(--radius-media);
+        overflow: hidden;
+        background-color: var(--dark-bg);
+        aspect-ratio: 9 / 16;
+        box-shadow: var(--shadow-media);
+        border: 1px solid var(--border);
+      }
+
+      .video-frame video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .video-footnote {
+        margin-top: 12px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+
+      .video-copy p {
+        margin-top: 16px;
+      }
+
+      .spec-list {
+        margin: 32px 0 0;
+        padding: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .spec-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding-block: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      @media (min-width: 560px) {
+        .spec-row {
+          grid-template-columns: 150px minmax(0, 1fr);
+          gap: 20px;
+          align-items: baseline;
+        }
+      }
+
+      .spec-row dt {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .spec-row dd {
+        margin: 0;
+        font-size: 0.96rem;
+        color: var(--text-muted);
+      }
+
+      /* =====================================================================
+         6. How It Works
+         ===================================================================== */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      @media (min-width: 640px) {
+        .steps-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 32px 28px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .steps-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 32px;
+        }
+      }
+
+      .step-item {
+        padding-top: 22px;
+        border-top: 1px solid var(--border-strong);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .step-num {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--accent-text);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .step-item h3 {
+        margin-top: 4px;
+      }
+
+      .step-item p {
+        font-size: 0.94rem;
+        color: var(--text-muted);
+      }
+
+      /* =====================================================================
+         7. Pricing (Dark Band)
+         ===================================================================== */
+      .founding-offer {
+        padding: 18px 22px;
+        border-radius: 12px;
+        background-color: rgba(242, 169, 59, 0.13);
+        border: 1px solid rgba(242, 169, 59, 0.42);
+        color: var(--dark-text);
+        font-size: 0.98rem;
+        margin-bottom: 44px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 12px;
+      }
+
+      .founding-offer strong {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .pricing-group + .pricing-group {
+        margin-top: 48px;
+      }
+
+      .pricing-group-title {
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--dark-text-muted);
+        margin-bottom: 18px;
+      }
+
+      .pricing-grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 820px) {
+        .pricing-grid-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .pricing-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 720px) {
+        .pricing-grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .price-card {
+        background-color: var(--dark-surface);
+        border: 1px solid var(--dark-border);
+        border-radius: var(--radius-card);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .price-card-featured {
+        border-color: rgba(242, 169, 59, 0.55);
+        background-color: var(--dark-surface-raised);
+      }
+
+      .price-card-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .price-card h3 {
+        color: var(--dark-text);
+      }
+
+      .price-amount {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--accent);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .price-period {
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: var(--dark-text-muted);
+      }
+
+      .price-details {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 18px 0 0;
+        border-top: 1px solid var(--dark-border);
+        display: grid;
+        gap: 10px;
+        font-size: 0.93rem;
+        color: var(--dark-text-muted);
+      }
+
+      .price-details li {
+        position: relative;
+        padding-left: 16px;
+      }
+
+      .price-details li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.65em;
+        width: 7px;
+        height: 1.5px;
+        background-color: var(--accent);
+      }
+
+      .pricing-note {
+        margin-top: 36px;
+        padding-top: 24px;
+        border-top: 1px solid var(--dark-border);
+        font-size: 0.94rem;
+        color: var(--dark-text-muted);
+      }
+
+      /* =====================================================================
+         8. FAQ (Accessible Accordion)
+         ===================================================================== */
+      .faq-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      @media (min-width: 960px) {
+        .faq-layout {
+          grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+          gap: 64px;
+          align-items: start;
+        }
+      }
+
+      .faq-lead {
+        margin-top: 14px;
+      }
+
+      .faq-list {
+        border-top: 1px solid var(--border);
+      }
+
+      .faq-item {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .faq-heading {
+        margin: 0;
+        font-family: var(--font-body);
+      }
+
+      .faq-trigger {
+        width: 100%;
+        min-height: 56px;
+        padding: 18px 0;
+        background: transparent;
+        border: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        text-align: left;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .faq-trigger:hover {
+        color: var(--accent-text);
+      }
+
+      .faq-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: var(--text-muted);
+        transition: transform 200ms var(--ease);
+      }
+
+      .faq-trigger[aria-expanded='true'] .faq-icon {
+        transform: rotate(45deg);
+        color: var(--accent-text);
+      }
+
+      .faq-panel {
+        padding-bottom: 22px;
+        padding-right: 28px;
+        color: var(--text-muted);
+        font-size: 0.96rem;
+        line-height: 1.65;
+      }
+
+      .faq-panel[hidden] {
+        display: none;
+      }
+
+      /* =====================================================================
+         9. Contact Band (Honey-Gold)
+         ===================================================================== */
+      .contact-inner {
+        max-width: 760px;
+        margin-inline: auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .contact-inner h2 {
+        color: var(--accent-ink);
+      }
+
+      .contact-inner p {
+        font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+        line-height: 1.6;
+        color: rgba(31, 20, 14, 0.86);
+        max-width: 54ch;
+      }
+
+      .contact-cta-wrap {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .contact-email-text {
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--accent-ink);
+        text-decoration: underline;
+        text-decoration-color: rgba(31, 20, 14, 0.35);
+        text-underline-offset: 4px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .contact-email-text:hover {
+        text-decoration-color: var(--accent-ink);
+      }
+
+      .contact-email-text:focus-visible {
+        outline-color: var(--accent-ink);
+      }
+
+      /* =====================================================================
+         10. Footer
+         ===================================================================== */
+      .site-footer {
+        background-color: var(--dark-bg);
+        color: var(--dark-text-muted);
+        border-top: 1px solid var(--dark-border);
+        padding-block: 44px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--dark-text);
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 500;
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-size: 0.9rem;
+      }
+
+      .footer-meta a {
+        color: var(--dark-text);
+        text-decoration: underline;
+        text-decoration-color: var(--dark-border);
+        text-underline-offset: 3px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .footer-meta a:hover {
+        text-decoration-color: var(--accent);
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- 1. Sticky Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Storefront Light home">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 36 26"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path d="M8 19a10 10 0 0 1 20 0H8Z" fill="#f2a93b" />
+            <line
+              x1="2"
+              y1="22.5"
+              x2="34"
+              y2="22.5"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-name">Storefront Light</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="btn btn-primary header-cta"
+            href="mailto:hello@storefrontlight.com?subject=Free%20samples"
+          >
+            Get free samples
+          </a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Open menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <line x1="3" y1="5.5" x2="17" y2="5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="3" y1="14.5" x2="17" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+        <ul class="mobile-nav-list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a
+          class="btn btn-primary mobile-nav-cta"
+          href="mailto:hello@storefrontlight.com?subject=Free%20samples"
+        >
+          Get free samples
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- 2. Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Turn the product photos you already have into scroll-stopping visuals.</h1>
+            <p class="hero-subline">
+              Polished promotional images and short vertical videos for independent local
+              businesses — built from your phone photos, website, or Instagram. No photo shoot,
+              no studio day, ready for Instagram, websites, menus, and ads.
+            </p>
+            <ul class="hero-bullets">
+              <li>3–5 free sample images made from your own products</li>
+              <li>Image packs delivered in 2 business days</li>
+              <li>Your products and branding kept exactly as they are</li>
+            </ul>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="mailto:hello@storefrontlight.com?subject=Free%20samples"
+              >
+                Get free samples
+              </a>
+              <p class="hero-email">
+                Email us at
+                <a href="mailto:hello@storefrontlight.com?subject=Free%20samples">hello@storefrontlight.com</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="img/hero.jpg"
+              alt="A warm independent neighborhood shop window glowing at golden hour with fresh flowers, ceramics, and small-batch goods displayed behind dark wood framing"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Who We Work With -->
+      <section class="section section-soft" aria-labelledby="who-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="who-heading">Who we work with</h2>
+            <p class="lead">
+              Built for independent local businesses across the US. Whether you pour espresso,
+              arrange seasonal stems, detail cars, or run a neighborhood gym, we style your real
+              work so it stands out online.
+            </p>
+          </div>
+
+          <div class="sector-grid">
+            <article class="sector-card">
+              <h3>Bakeries &amp; cafés</h3>
+              <p>Fresh pastry drops, morning espresso pours, gift boxes, and seasonal menu promos.</p>
+            </article>
+            <article class="sector-card">
+              <h3>Restaurants</h3>
+              <p>Signature dishes, warm table lighting, weekend specials, and delivery menu imagery.</p>
+            </article>
+            <article class="sector-card">
+              <h3>Florists</h3>
+              <p>Seasonal bouquets, Valentine's and Mother's Day campaigns, and wedding arrangements.</p>
+            </article>
+            <article class="sector-card">
+              <h3>Boutiques</h3>
+              <p>New clothing drops, window-ready lookbooks, accessory close-ups, and seasonal sales.</p>
+            </article>
+            <article class="sector-card">
+              <h3>Beauty salons</h3>
+              <p>Nail sets, hair color finishes, treatment room moods, and gift card promotions.</p>
+            </article>
+            <article class="sector-card">
+              <h3>Gyms &amp; studios</h3>
+              <p>Class energy, training spaces, branded gear, and new-member campaign visuals.</p>
+            </article>
+            <article class="sector-card">
+              <h3>Car detailing</h3>
+              <p>Paint-gloss close-ups, crisp interiors, ceramic coating promos, and service packages.</p>
+            </article>
+            <article class="sector-card">
+              <h3>Catering &amp; events</h3>
+              <p>Grazing tables, plated spreads, dessert bars, and corporate booking visuals.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Concept Work Gallery -->
+      <section class="section" id="work" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="work-heading">Concept work</h2>
+            <p class="lead">
+              Explore how we carry consistent golden-hour lighting, texture, and brand mood across
+              a full set of promotional visuals. Click any tile to view full size.
+            </p>
+          </div>
+
+          <div class="concept-banner" role="note">
+            <strong>These brands are fictional. We made them to show our style.</strong>
+            <span>Created as studio concept sets — not client shoots.</span>
+          </div>
+
+          <div class="brand-tabs" role="tablist" aria-label="Fictional concept brands" id="brandTabs">
+            <!-- Populated cleanly from BRANDS config in inline script -->
+          </div>
+
+          <div id="galleryPanel" role="tabpanel" tabindex="0">
+            <!-- Populated cleanly from BRANDS config in inline script -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Video Section -->
+      <section class="section section-soft" aria-labelledby="video-heading">
+        <div class="container video-grid">
+          <div class="video-column">
+            <div class="video-frame">
+              <video
+                src="img/gh-video.mp4"
+                poster="img/gh-video-poster.jpg"
+                muted
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Short vertical concept video for Golden Hour Bakery, a fictional brand"
+              >
+                Your browser does not support embedded video playback.
+              </video>
+            </div>
+            <p class="video-footnote">Concept preview for Golden Hour Bakery (fictional brand).</p>
+          </div>
+
+          <div class="video-copy">
+            <h2 id="video-heading">Short product videos for Reels and TikTok</h2>
+            <p class="lead">
+              Turn your product photos into short, polished vertical videos built for Instagram
+              Reels, TikTok, and local social ads. You see the concept and storyboard frames
+              before you pay a dollar.
+            </p>
+
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Length</dt>
+                <dd class="tabular">15–30 s (story ads 30–60 s)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Format</dt>
+                <dd class="tabular">Vertical 9:16 or square 1:1</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Before you pay</dt>
+                <dd>Free concept and storyboard frames before you pay</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Delivery</dt>
+                <dd class="tabular">3–5 business days</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. How It Works -->
+      <section class="section" id="how-it-works" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="how-heading">How it works</h2>
+            <p class="lead">
+              Everything happens over email, starting with free samples of your actual products so
+              you can judge the result before spending anything.
+            </p>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Send a few photos</h3>
+              <p>Send a few clear phone photos of your products, or just share your website or Instagram link.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Get 3–5 free sample images</h3>
+              <p>We make 3–5 sample images of your own products and email them over — yours to keep and post.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Pick a package</h3>
+              <p>Like what you see? Choose a one-time image pack, a short video, or a simple monthly plan.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">04</span>
+              <h3>Receive high-res files</h3>
+              <p>Receive ready-to-post high-res files in 2 business days for image packs, with 2 rounds of revisions included.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 7. Pricing (Dark Band) -->
+      <section class="section section-dark" id="pricing" aria-labelledby="pricing-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="pricing-heading">Simple pricing</h2>
+            <p class="lead">
+              Straightforward USD pricing for one-time projects or ongoing monthly content. No
+              subscriptions required unless you want one.
+            </p>
+          </div>
+
+          <div class="founding-offer">
+            <strong>Founding client offer:</strong>
+            <span>30% off your first order or first month, for our first 5 clients.</span>
+          </div>
+
+          <div class="pricing-group">
+            <h3 class="pricing-group-title">One-time</h3>
+            <div class="pricing-grid-3">
+              <article class="price-card price-card-featured">
+                <div>
+                  <div class="price-card-head">
+                    <h3>Image pack</h3>
+                    <div class="price-amount">$149</div>
+                  </div>
+                  <ul class="price-details tabular">
+                    <li>10 high-res promotional images</li>
+                    <li>2 rounds of revisions included</li>
+                    <li>Delivered in 2 business days</li>
+                    <li>Paid on delivery</li>
+                  </ul>
+                </div>
+                <a
+                  class="btn btn-primary"
+                  href="mailto:hello@storefrontlight.com?subject=Image%20pack%20%28%24149%29%20%E2%80%94%20Free%20samples"
+                >
+                  Start with free samples
+                </a>
+              </article>
+
+              <article class="price-card">
+                <div>
+                  <div class="price-card-head">
+                    <h3>Product video</h3>
+                    <div class="price-amount">$349</div>
+                  </div>
+                  <ul class="price-details tabular">
+                    <li>15–30 s vertical 9:16 or square video</li>
+                    <li>Free concept and storyboard frames first</li>
+                    <li>Delivered in 3–5 business days</li>
+                    <li>50% after storyboard approval, 50% on delivery</li>
+                  </ul>
+                </div>
+                <a
+                  class="btn btn-outline-dark"
+                  href="mailto:hello@storefrontlight.com?subject=Product%20video%20%28%24349%29"
+                >
+                  Request storyboard
+                </a>
+              </article>
+
+              <article class="price-card">
+                <div>
+                  <div class="price-card-head">
+                    <h3>Story ad</h3>
+                    <div class="price-amount">$749</div>
+                  </div>
+                  <ul class="price-details tabular">
+                    <li>30–60 s video with a short story arc</li>
+                    <li>Free concept and storyboard frames first</li>
+                    <li>Delivered in 3–5 business days</li>
+                    <li>50% after storyboard approval, 50% on delivery</li>
+                  </ul>
+                </div>
+                <a
+                  class="btn btn-outline-dark"
+                  href="mailto:hello@storefrontlight.com?subject=Story%20ad%20%28%24749%29"
+                >
+                  Request storyboard
+                </a>
+              </article>
+            </div>
+          </div>
+
+          <div class="pricing-group">
+            <h3 class="pricing-group-title">Monthly</h3>
+            <div class="pricing-grid-2">
+              <article class="price-card">
+                <div>
+                  <div class="price-card-head">
+                    <h3>Starter</h3>
+                    <div class="price-amount">$349 <span class="price-period">/ month</span></div>
+                  </div>
+                  <ul class="price-details tabular">
+                    <li>8 high-res promotional images every month</li>
+                    <li>1 short product video (15–30 s)</li>
+                    <li>Consistent look across Instagram, web, and ads</li>
+                  </ul>
+                </div>
+                <a
+                  class="btn btn-outline-dark"
+                  href="mailto:hello@storefrontlight.com?subject=Starter%20monthly%20plan%20%28%24349%2Fmo%29"
+                >
+                  Ask about Starter
+                </a>
+              </article>
+
+              <article class="price-card">
+                <div>
+                  <div class="price-card-head">
+                    <h3>Growth</h3>
+                    <div class="price-amount">$649 <span class="price-period">/ month</span></div>
+                  </div>
+                  <ul class="price-details tabular">
+                    <li>12 high-res promotional images every month</li>
+                    <li>2 short product videos (15–30 s)</li>
+                    <li>Plus a seasonal campaign idea each month</li>
+                  </ul>
+                </div>
+                <a
+                  class="btn btn-outline-dark"
+                  href="mailto:hello@storefrontlight.com?subject=Growth%20monthly%20plan%20%28%24649%2Fmo%29"
+                >
+                  Ask about Growth
+                </a>
+              </article>
+            </div>
+          </div>
+
+          <p class="pricing-note">
+            Samples are always free. Pay by card or bank transfer against an emailed invoice.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. FAQ (Accessible Accordion) -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="container faq-layout">
+          <div>
+            <h2 id="faq-heading">Questions &amp; answers</h2>
+            <p class="lead faq-lead">
+              Plain answers about how we work, how the visuals are made, and what to expect when
+              you email us.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faqAccordion">
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-1"
+                  id="faq-btn-1"
+                >
+                  <span>How are the images made?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+                We start from real photos of your products and use AI image tools to rebuild
+                lighting, background and styling. A person checks every image against your
+                original before delivery, so your product stays true to what you sell.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-2"
+                  id="faq-btn-2"
+                >
+                  <span>Do I need a photo shoot?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+                No. A few clear phone photos, or what's already on your website and Instagram, is
+                enough.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-3"
+                  id="faq-btn-3"
+                >
+                  <span>Can I use the free samples?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+                Yes, keep them and post them, no obligation.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-4"
+                  id="faq-btn-4"
+                >
+                  <span>What if I don't like an image?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+                Image packs include two rounds of revisions.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-5"
+                  id="faq-btn-5"
+                >
+                  <span>Do you work with my type of business?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+                If you sell something people can see (products, food, flowers, a space, a service
+                result), yes.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-6"
+                  id="faq-btn-6"
+                >
+                  <span>Where are you based?</span>
+                  <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6" hidden>
+                A small studio in Ankara, Türkiye, working with US businesses entirely by email.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Contact Band (Honey-Gold) -->
+      <section class="section section-gold" id="contact" aria-labelledby="contact-heading">
+        <div class="container contact-inner">
+          <h2 id="contact-heading">Want to see your own products?</h2>
+          <p>
+            Send your business name and website or Instagram — we reply with 3–5 free sample
+            images within about two business days.
+          </p>
+          <div class="contact-cta-wrap">
+            <a
+              class="btn btn-dark"
+              href="mailto:hello@storefrontlight.com?subject=Free%20samples"
+            >
+              Get free samples
+            </a>
+            <a
+              class="contact-email-text"
+              href="mailto:hello@storefrontlight.com?subject=Free%20samples"
+            >
+              hello@storefrontlight.com
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="footer-brand" href="#top">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 36 26"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path d="M8 19a10 10 0 0 1 20 0H8Z" fill="#f2a93b" />
+            <line
+              x1="2"
+              y1="22.5"
+              x2="34"
+              y2="22.5"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Storefront Light</span>
+        </a>
+
+        <div class="footer-meta">
+          <span>Storefront Light Studio · Yenimahalle, Ankara, Türkiye</span>
+          <a href="mailto:hello@storefrontlight.com">hello@storefrontlight.com</a>
+          <span>© 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Accessible Lightbox Dialog -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxTitle"
+      hidden
+    >
+      <div class="lightbox-dialog">
+        <div class="lightbox-bar">
+          <div class="lightbox-meta" id="lightboxTitle"></div>
+          <div class="lightbox-controls">
+            <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous image">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next image">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Close image viewer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <line x1="5" y1="5" x2="15" y2="15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                <line x1="15" y1="5" x2="5" y2="15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lightbox-stage">
+          <img id="lightboxImg" src="" alt="" />
+        </div>
+
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ===================================================================
+           Concept Gallery Data
+           Add more sectors or fictional brands by appending an object here.
+           Each brand expects 5 images:
+             slot 0 = tall portrait, slot 1 = square, slot 2 = wide,
+             slot 3 = wide, slot 4 = square
+           =================================================================== */
+        var BRANDS = [
+          {
+            id: 'golden-hour-bakery',
+            name: 'Golden Hour Bakery',
+            sector: 'Fictional neighborhood bakery concept',
+            images: [
+              {
+                src: 'img/gh-2.jpg',
+                caption: 'Cookie box tied with baker’s twine',
+                alt: 'Open kraft pastry and cookie box tied with natural twine on a sunlit wooden bakery counter'
+              },
+              {
+                src: 'img/gh-1.jpg',
+                caption: 'Sea-salt chocolate chunk cookies',
+                alt: 'Stack of golden-brown sea salt chocolate chunk cookies on a ceramic plate in warm afternoon window light'
+              },
+              {
+                src: 'img/gh-3.jpg',
+                caption: 'Morning counter table',
+                alt: 'Sunlit bakery morning table with a kraft pastry box, flaky croissants, cookies, and a stoneware espresso cup'
+              },
+              {
+                src: 'img/gh-5.jpg',
+                caption: 'Winter cookie close-up',
+                alt: 'Warm moody close-up of dark chocolate chunk cookies in rich evening golden light for winter seasonal promotion'
+              },
+              {
+                src: 'img/gh-4.jpg',
+                caption: 'Storefront window glow',
+                alt: 'Warm glowing shopfront window panes at golden hour showcasing artisan display shelves inside'
+              }
+            ]
+          },
+          {
+            id: 'ember-and-oat',
+            name: 'Ember & Oat Coffee',
+            sector: 'Fictional specialty coffee bar concept',
+            images: [
+              {
+                src: 'img/eo-1.jpg',
+                caption: 'House oat latte in morning light',
+                alt: 'Steaming oat milk latte with rosetta microfoam in a speckled stoneware mug on a dark wood café bar'
+              },
+              {
+                src: 'img/eo-2.jpg',
+                caption: 'Pastry and espresso pairing',
+                alt: 'Warm stoneware cup of espresso beside baked goods on a folded linen napkin in morning sunlight'
+              },
+              {
+                src: 'img/eo-3.jpg',
+                caption: 'City morning arrival',
+                alt: 'Neighborhood street scene at dawn with warm light spilling from a corner café window onto the sidewalk'
+              },
+              {
+                src: 'img/eo-5.jpg',
+                caption: 'Spiced winter drink',
+                alt: 'Moody amber-lit close-up of a hot winter oat latte with rising steam and velvety foam'
+              },
+              {
+                src: 'img/eo-4.jpg',
+                caption: 'Behind the coffee bar',
+                alt: 'Specialty espresso bar counter with roasted coffee beans, brass scoop, and espresso machine in warm shadow'
+              }
+            ]
+          },
+          {
+            id: 'petal-cake-studio',
+            name: 'Petal Cake Studio',
+            sector: 'Fictional celebration cake studio concept',
+            images: [
+              {
+                src: 'img/pc-1.jpg',
+                caption: 'Two-tier floral wedding cake',
+                alt: 'Two-tier textured ivory buttercream wedding cake decorated with fresh peach garden roses, chamomile, and gold leaf on a travertine stand'
+              },
+              {
+                src: 'img/pc-2.jpg',
+                caption: 'Gift box styled with blooms',
+                alt: 'Hands holding a kraft gift box filled with pastries and fresh peach roses in golden window light'
+              },
+              {
+                src: 'img/pc-3.jpg',
+                caption: 'Birthday celebration table',
+                alt: 'Celebration table setting with linen runner, brass candlesticks, vintage cake server, and garden florals'
+              },
+              {
+                src: 'img/pc-5.jpg',
+                caption: 'Valentine’s petal detail',
+                alt: 'Intimate close-up of ivory buttercream cake texture adorned with warm blush garden roses and delicate gold leaf'
+              },
+              {
+                src: 'img/pc-4.jpg',
+                caption: 'Wedding dessert display',
+                alt: 'Warm sunlit window display arranged with fresh garden bouquets and stoneware serving pieces'
+              }
+            ]
+          }
+        ];
+
+        /* ===================================================================
+           Mobile Navigation Drawer
+           =================================================================== */
+        var menuToggle = document.getElementById('menuToggle');
+        var mobileNav = document.getElementById('mobileNav');
+
+        function setMenuOpen(open) {
+          menuToggle.setAttribute('aria-expanded', String(open));
+          menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          mobileNav.hidden = !open;
+        }
+
+        if (menuToggle && mobileNav) {
+          menuToggle.addEventListener('click', function () {
+            var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            setMenuOpen(!isOpen);
+          });
+
+          mobileNav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMenuOpen(false);
+            });
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+              setMenuOpen(false);
+              menuToggle.focus();
+            }
+          });
+        }
+
+        /* ===================================================================
+           Accessible Brand Tabs & 5-Image Mosaic
+           =================================================================== */
+        var tabsContainer = document.getElementById('brandTabs');
+        var panelContainer = document.getElementById('galleryPanel');
+        var activeBrandIndex = 0;
+
+        function renderTabs() {
+          tabsContainer.innerHTML = '';
+          BRANDS.forEach(function (brand, index) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'brand-tab';
+            btn.id = 'tab-' + brand.id;
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(index === activeBrandIndex));
+            btn.setAttribute('aria-controls', 'galleryPanel');
+            btn.setAttribute('tabindex', index === activeBrandIndex ? '0' : '-1');
+            btn.textContent = brand.name;
+
+            btn.addEventListener('click', function () {
+              selectBrand(index, false);
+            });
+
+            btn.addEventListener('keydown', function (event) {
+              var nextIndex = null;
+              if (event.key === 'ArrowRight') {
+                nextIndex = (index + 1) % BRANDS.length;
+              } else if (event.key === 'ArrowLeft') {
+                nextIndex = (index - 1 + BRANDS.length) % BRANDS.length;
+              } else if (event.key === 'Home') {
+                nextIndex = 0;
+              } else if (event.key === 'End') {
+                nextIndex = BRANDS.length - 1;
+              }
+              if (nextIndex !== null) {
+                event.preventDefault();
+                selectBrand(nextIndex, true);
+              }
+            });
+
+            tabsContainer.appendChild(btn);
+          });
+        }
+
+        function renderGallery(brandIndex) {
+          var brand = BRANDS[brandIndex];
+          panelContainer.setAttribute('aria-labelledby', 'tab-' + brand.id);
+          panelContainer.innerHTML = '';
+
+          var meta = document.createElement('div');
+          meta.className = 'brand-meta';
+
+          var title = document.createElement('span');
+          title.className = 'brand-meta-title';
+          title.textContent = brand.name;
+
+          var note = document.createElement('span');
+          note.className = 'brand-meta-note';
+          note.textContent = brand.sector;
+
+          meta.appendChild(title);
+          meta.appendChild(note);
+
+          var mosaic = document.createElement('div');
+          mosaic.className = 'mosaic';
+
+          brand.images.forEach(function (item, imageIndex) {
+            var tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'mosaic-tile';
+            tile.setAttribute('data-slot', String(imageIndex));
+            tile.setAttribute(
+              'aria-label',
+              'Open full size: ' + brand.name + ' — ' + item.caption
+            );
+
+            var img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.alt;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+
+            var captionBar = document.createElement('span');
+            captionBar.className = 'mosaic-caption';
+
+            var captionText = document.createElement('span');
+            captionText.textContent = item.caption;
+
+            var zoomCue = document.createElement('span');
+            zoomCue.className = 'mosaic-zoom-cue';
+            zoomCue.textContent = 'View';
+
+            captionBar.appendChild(captionText);
+            captionBar.appendChild(zoomCue);
+            tile.appendChild(img);
+            tile.appendChild(captionBar);
+
+            tile.addEventListener('click', function () {
+              openLightbox(brandIndex, imageIndex, tile);
+            });
+
+            mosaic.appendChild(tile);
+          });
+
+          panelContainer.appendChild(meta);
+          panelContainer.appendChild(mosaic);
+        }
+
+        function selectBrand(index, moveFocus) {
+          activeBrandIndex = index;
+          var tabButtons = tabsContainer.querySelectorAll('[role="tab"]');
+          tabButtons.forEach(function (btn, i) {
+            var isSelected = i === index;
+            btn.setAttribute('aria-selected', String(isSelected));
+            btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            if (isSelected && moveFocus) {
+              btn.focus();
+            }
+          });
+          renderGallery(index);
+        }
+
+        if (tabsContainer && panelContainer) {
+          renderTabs();
+          renderGallery(0);
+        }
+
+        /* ===================================================================
+           Accessible Lightbox
+           =================================================================== */
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightboxImg');
+        var lightboxTitle = document.getElementById('lightboxTitle');
+        var lightboxCaption = document.getElementById('lightboxCaption');
+        var lightboxPrev = document.getElementById('lightboxPrev');
+        var lightboxNext = document.getElementById('lightboxNext');
+        var lightboxClose = document.getElementById('lightboxClose');
+
+        var lbBrandIndex = 0;
+        var lbImageIndex = 0;
+        var lastTrigger = null;
+
+        function updateLightboxView() {
+          var brand = BRANDS[lbBrandIndex];
+          var item = brand.images[lbImageIndex];
+          lightboxImg.src = item.src;
+          lightboxImg.alt = item.alt;
+          lightboxTitle.innerHTML = '';
+
+          var strong = document.createElement('strong');
+          strong.textContent = brand.name;
+          lightboxTitle.appendChild(strong);
+          lightboxTitle.appendChild(
+            document.createTextNode(
+              ' · Fictional concept · ' + (lbImageIndex + 1) + ' / ' + brand.images.length
+            )
+          );
+
+          lightboxCaption.textContent = item.caption;
+        }
+
+        function openLightbox(brandIndex, imageIndex, triggerEl) {
+          lbBrandIndex = brandIndex;
+          lbImageIndex = imageIndex;
+          lastTrigger = triggerEl || document.activeElement;
+          updateLightboxView();
+          lightbox.hidden = false;
+          document.body.style.overflow = 'hidden';
+          lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+          lightbox.hidden = true;
+          document.body.style.overflow = '';
+          if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+          }
+        }
+
+        function stepLightbox(delta) {
+          var count = BRANDS[lbBrandIndex].images.length;
+          lbImageIndex = (lbImageIndex + delta + count) % count;
+          updateLightboxView();
+        }
+
+        if (lightbox) {
+          lightboxPrev.addEventListener('click', function () {
+            stepLightbox(-1);
+          });
+
+          lightboxNext.addEventListener('click', function () {
+            stepLightbox(1);
+          });
+
+          lightboxClose.addEventListener('click', closeLightbox);
+
+          lightbox.addEventListener('click', function (event) {
+            if (event.target === lightbox) {
+              closeLightbox();
+            }
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (lightbox.hidden) return;
+            if (event.key === 'Escape') {
+              event.preventDefault();
+              closeLightbox();
+            } else if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              stepLightbox(-1);
+            } else if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              stepLightbox(1);
+            } else if (event.key === 'Tab') {
+              var focusables = [lightboxPrev, lightboxNext, lightboxClose];
+              var current = focusables.indexOf(document.activeElement);
+              if (event.shiftKey) {
+                if (current <= 0) {
+                  event.preventDefault();
+                  focusables[focusables.length - 1].focus();
+                }
+              } else if (current === -1 || current === focusables.length - 1) {
+                event.preventDefault();
+                focusables[0].focus();
+              }
+            }
+          });
+        }
+
+        /* ===================================================================
+           Accessible FAQ Accordion
+           =================================================================== */
+        var faqButtons = document.querySelectorAll('#faqAccordion .faq-trigger');
+        faqButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            var expanded = button.getAttribute('aria-expanded') === 'true';
+            var panelId = button.getAttribute('aria-controls');
+            var panel = document.getElementById(panelId);
+
+            faqButtons.forEach(function (other) {
+              if (other !== button) {
+                other.setAttribute('aria-expanded', 'false');
+                var otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+                if (otherPanel) otherPanel.hidden = true;
+              }
+            });
+
+            button.setAttribute('aria-expanded', String(!expanded));
+            if (panel) {
+              panel.hidden = expanded;
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

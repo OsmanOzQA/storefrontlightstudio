@@ -1,0 +1,6 @@
+{
+  "name": "Storefront Light Studio",
+  "description": "Promotional images and short vertical videos for independent local businesses in the US, made from the product photos you already have.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
