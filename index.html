@@ -1031,6 +1031,23 @@
         text-align: center;
       }
 
+
+      /* Before / After */
+      .ba-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+      @media (min-width: 900px) { .ba-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+      .ba-copy .lead { margin-top: 16px; }
+      .ba-note { margin-top: 18px; font-size: 0.86rem; color: var(--text-muted); }
+      .ba { position: relative; width: 100%; max-width: 520px; justify-self: center; aspect-ratio: 4 / 5; border-radius: var(--radius-media); overflow: hidden; box-shadow: var(--shadow-media); background: #2a1c14; }
+      .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+      .ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #faf5ee; pointer-events: none; }
+      .ba-line::after { content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--accent); border: 3px solid #faf5ee; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+      .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+      .ba-range:focus-visible + .ba-line, .ba:focus-within .ba-line { outline: none; }
+      .ba:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .ba-tag { position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(16, 9, 6, 0.72); color: #faf5ee; pointer-events: none; }
+      .ba-tag-l { left: 14px; }
+      .ba-tag-r { right: 14px; background: var(--accent); color: var(--accent-ink); }
       /* =====================================================================
          5. Video Section
          ===================================================================== */
@@ -1695,8 +1712,9 @@
           <div class="section-header">
             <h2 id="work-heading">Concept work</h2>
             <p class="lead">
-              Explore how we carry consistent golden-hour lighting, texture, and brand mood across
-              a full set of promotional visuals. Click any tile to view full size.
+              Six fictional brands across six kinds of local business: a bakery, a coffee shop, a
+              cake studio, a florist, a clothing boutique and a boxing gym. Click any tile to view it
+              full size.
             </p>
           </div>
 
@@ -1711,6 +1729,30 @@
 
           <div id="galleryPanel" role="tabpanel" tabindex="0">
             <!-- Populated cleanly from BRANDS config in inline script -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4b. Before / After -->
+      <section class="section section-soft" id="before-after" aria-labelledby="ba-heading">
+        <div class="container ba-grid">
+          <div class="ba-copy">
+            <h2 id="ba-heading">From a quick phone photo to a promotional image</h2>
+            <p class="lead">
+              Drag the handle. On the left, an ordinary phone snapshot on a busy counter. On the
+              right, the same bouquet after our work: same flowers, same wrap, new light and setting.
+            </p>
+            <p class="ba-note">Concept demo with a fictional florist. Both photos were created by our studio to show the process.</p>
+          </div>
+          <div class="ba" id="ba" style="--pos:50%">
+            <img src="img/ba-after.jpg" alt="After: the bouquet on an oak table against a sage wall in warm window light" width="1120" height="1400" loading="lazy" />
+            <div class="ba-before">
+              <img src="img/ba-before.jpg" alt="Before: the same bouquet in an amateur phone photo on a cluttered counter under fluorescent light" width="1120" height="1400" loading="lazy" />
+            </div>
+            <span class="ba-tag ba-tag-l">Before</span>
+            <span class="ba-tag ba-tag-r">After</span>
+            <span class="ba-line" aria-hidden="true"></span>
+            <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Compare before and after" />
           </div>
         </div>
       </section>
@@ -2136,6 +2178,7 @@
         <div class="footer-meta">
           <span>Storefront Light Studio · Yenimahalle, Ankara, Türkiye</span>
           <a href="mailto:hello@storefrontlight.com">hello@storefrontlight.com</a>
+          <a href="https://www.instagram.com/storefrontlightstudio/" rel="noopener">Instagram @storefrontlightstudio</a>
           <span>© 2026</span>
         </div>
       </div>
@@ -2288,7 +2331,103 @@
                 "alt": "Heart-shaped cake and pink treats for Valentine’s Day"
               }
             ]
-          }
+          },
+        {
+          "id": "fern-and-fig",
+          "name": "Fern & Fig Flowers",
+          "sector": "Fictional neighborhood florist concept",
+          "images": [
+            {
+              "src": "img/ff-3.jpg",
+              "caption": "Spring bouquet on Main Street",
+              "alt": "Person carrying a kraft-wrapped bouquet of pink tulips and ranunculus down a sunny brick sidewalk"
+            },
+            {
+              "src": "img/ff-1.jpg",
+              "caption": "Garden-style bouquet",
+              "alt": "Peach garden roses, white ranunculus and eucalyptus wrapped in kraft paper with a sage ribbon on an oak workbench"
+            },
+            {
+              "src": "img/ff-4.jpg",
+              "caption": "The flower shop at golden hour",
+              "alt": "Small flower shop interior with buckets of fresh flowers on wooden shelves and warm window light"
+            },
+            {
+              "src": "img/ff-2.jpg",
+              "caption": "Flower box with sage ribbon",
+              "alt": "Round kraft flower box of dusty pink and cream roses tied with a sage green ribbon"
+            },
+            {
+              "src": "img/ff-5.jpg",
+              "caption": "Mother’s Day",
+              "alt": "Pink peonies in a ribbed ceramic vase beside a cup of tea and a small wrapped gift"
+            }
+          ]
+        },
+        {
+          "id": "linen-lane",
+          "name": "Linen Lane Boutique",
+          "sector": "Fictional clothing boutique concept",
+          "images": [
+            {
+              "src": "img/ll-3.jpg",
+              "caption": "Autumn street style",
+              "alt": "Woman in a camel coat and cream knit walking past a boutique window with a black shopping bag, face not shown"
+            },
+            {
+              "src": "img/ll-1.jpg",
+              "caption": "Knitwear still life",
+              "alt": "Oatmeal chunky knit sweater, cream beanie and a brown leather bag on a pale oak stool"
+            },
+            {
+              "src": "img/ll-4.jpg",
+              "caption": "Inside the boutique",
+              "alt": "Minimal boutique interior with brass rails of knitwear and coats, an oak display table and a round mirror"
+            },
+            {
+              "src": "img/ll-2.jpg",
+              "caption": "Gift box unboxing",
+              "alt": "Matte black gift box with a folded camel silk scarf tied with an oat ribbon"
+            },
+            {
+              "src": "img/ll-5.jpg",
+              "caption": "Holiday gift guide",
+              "alt": "Flat lay of a cable-knit sweater, camel scarf, leather gloves and a black gift box with pine sprigs"
+            }
+          ]
+        },
+        {
+          "id": "southpaw",
+          "name": "Southpaw Boxing Club",
+          "sector": "Fictional neighborhood boxing gym concept",
+          "images": [
+            {
+              "src": "img/sp-3.jpg",
+              "caption": "Wrapping up before class",
+              "alt": "Athlete wrapping their hands on the ring apron before training, face not shown"
+            },
+            {
+              "src": "img/sp-1.jpg",
+              "caption": "Gloves and wraps",
+              "alt": "Red leather boxing gloves and white hand wraps on a worn wooden bench in dramatic side light"
+            },
+            {
+              "src": "img/sp-4.jpg",
+              "caption": "The gym floor",
+              "alt": "Boxing ring with red ropes and rows of heavy bags in an old brick warehouse at dusk"
+            },
+            {
+              "src": "img/sp-2.jpg",
+              "caption": "The heavy bag",
+              "alt": "Leather heavy bag hanging from a chain against a red brick wall under warm light"
+            },
+            {
+              "src": "img/sp-5.jpg",
+              "caption": "New Year campaign",
+              "alt": "Red boxing gloves, skipping rope, water bottle and towel on a gym floor with gold confetti"
+            }
+          ]
+        }
         ];
 
         /* ===================================================================
@@ -2577,6 +2716,16 @@
             }
           });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var ba = document.getElementById('ba');
+        var r = document.getElementById('baRange');
+        if (!ba || !r) return;
+        function set() { ba.style.setProperty('--pos', r.value + '%'); }
+        r.addEventListener('input', set);
+        set();
       })();
     </script>
   </body>
