@@ -649,6 +649,37 @@
         }
       }
 
+
+      .hero-reel {
+        position: absolute;
+        z-index: 2;
+        right: 18px;
+        bottom: 18px;
+        width: clamp(110px, 26%, 190px);
+        margin: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #100906;
+        border: 3px solid rgba(250, 245, 238, 0.92);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+      .hero-reel video {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        object-fit: cover;
+      }
+      .hero-reel figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 18px 8px 7px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-align: center;
+        color: #faf5ee;
+        background: linear-gradient(to top, rgba(16, 9, 6, 0.85), rgba(16, 9, 6, 0));
+      }
       .hero-media img {
         width: 100%;
         height: 100%;
@@ -1585,6 +1616,19 @@
           </div>
 
           <div class="hero-media">
+            <figure class="hero-reel">
+              <video
+                src="img/gh-video.mp4"
+                poster="img/gh-video-poster.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="15-second vertical concept video for Golden Hour Bakery, a fictional brand"
+              ></video>
+              <figcaption>Concept reel · 15 s</figcaption>
+            </figure>
             <img
               src="img/hero.jpg"
               alt="A warm independent neighborhood shop window glowing at golden hour with fresh flowers, ceramics, and small-batch goods displayed behind dark wood framing"
@@ -1681,6 +1725,7 @@
                 poster="img/gh-video-poster.jpg"
                 muted
                 controls
+                loop
                 playsinline
                 preload="metadata"
                 aria-label="Short vertical concept video for Golden Hour Bakery, a fictional brand"
@@ -2149,98 +2194,98 @@
            =================================================================== */
         var BRANDS = [
           {
-            id: 'golden-hour-bakery',
-            name: 'Golden Hour Bakery',
-            sector: 'Fictional neighborhood bakery concept',
-            images: [
+            "id": "golden-hour-bakery",
+            "name": "Golden Hour Bakery",
+            "sector": "Fictional neighborhood bakery concept",
+            "images": [
               {
-                src: 'img/gh-2.jpg',
-                caption: 'Cookie box tied with baker’s twine',
-                alt: 'Open kraft pastry and cookie box tied with natural twine on a sunlit wooden bakery counter'
+                "src": "img/gh-3.jpg",
+                "caption": "Morning table by the window",
+                "alt": "Morning table by a sunny window with a croissant on a plate and a cup of coffee"
               },
               {
-                src: 'img/gh-1.jpg',
-                caption: 'Sea-salt chocolate chunk cookies',
-                alt: 'Stack of golden-brown sea salt chocolate chunk cookies on a ceramic plate in warm afternoon window light'
+                "src": "img/gh-1.jpg",
+                "caption": "Sea-salt chocolate chunk cookie",
+                "alt": "A chocolate chunk cookie broken in half with melted chocolate and flakes of sea salt on dark wood"
               },
               {
-                src: 'img/gh-3.jpg',
-                caption: 'Morning counter table',
-                alt: 'Sunlit bakery morning table with a kraft pastry box, flaky croissants, cookies, and a stoneware espresso cup'
+                "src": "img/gh-4.jpg",
+                "caption": "Shop window at golden hour",
+                "alt": "Bakery shop window at golden hour with croissants and cookies on trays and a sun logo on the glass"
               },
               {
-                src: 'img/gh-5.jpg',
-                caption: 'Winter cookie close-up',
-                alt: 'Warm moody close-up of dark chocolate chunk cookies in rich evening golden light for winter seasonal promotion'
+                "src": "img/gh-2.jpg",
+                "caption": "Mustard cookie box",
+                "alt": "Mustard yellow cookie box with a simple sun logo, tied with string"
               },
               {
-                src: 'img/gh-4.jpg',
-                caption: 'Storefront window glow',
-                alt: 'Warm glowing shopfront window panes at golden hour showcasing artisan display shelves inside'
+                "src": "img/gh-5.jpg",
+                "caption": "Winter cookies",
+                "alt": "Seasonal winter cookies in warm evening light"
               }
             ]
           },
           {
-            id: 'ember-and-oat',
-            name: 'Ember & Oat Coffee',
-            sector: 'Fictional specialty coffee bar concept',
-            images: [
+            "id": "ember-and-oat",
+            "name": "Ember & Oat Coffee",
+            "sector": "Fictional specialty coffee bar concept",
+            "images": [
               {
-                src: 'img/eo-1.jpg',
-                caption: 'House oat latte in morning light',
-                alt: 'Steaming oat milk latte with rosetta microfoam in a speckled stoneware mug on a dark wood café bar'
+                "src": "img/eo-3.jpg",
+                "caption": "City morning",
+                "alt": "A person holding a matte black coffee cup on a city street in the morning"
               },
               {
-                src: 'img/eo-2.jpg',
-                caption: 'Pastry and espresso pairing',
-                alt: 'Warm stoneware cup of espresso beside baked goods on a folded linen napkin in morning sunlight'
+                "src": "img/eo-1.jpg",
+                "caption": "Oat milk latte",
+                "alt": "Oat milk latte in a matte black cup with an orange spark logo"
               },
               {
-                src: 'img/eo-3.jpg',
-                caption: 'City morning arrival',
-                alt: 'Neighborhood street scene at dawn with warm light spilling from a corner café window onto the sidewalk'
+                "src": "img/eo-4.jpg",
+                "caption": "The coffee bar",
+                "alt": "Concrete coffee bar with an espresso machine, pendant lights and a pastry dome"
               },
               {
-                src: 'img/eo-5.jpg',
-                caption: 'Spiced winter drink',
-                alt: 'Moody amber-lit close-up of a hot winter oat latte with rising steam and velvety foam'
+                "src": "img/eo-2.jpg",
+                "caption": "Muffin and coffee",
+                "alt": "Blueberry muffin beside a cup of coffee on a dark counter"
               },
               {
-                src: 'img/eo-4.jpg',
-                caption: 'Behind the coffee bar',
-                alt: 'Specialty espresso bar counter with roasted coffee beans, brass scoop, and espresso machine in warm shadow'
+                "src": "img/eo-5.jpg",
+                "caption": "Winter special",
+                "alt": "Seasonal winter drink with warm lights in the background"
               }
             ]
           },
           {
-            id: 'petal-cake-studio',
-            name: 'Petal Cake Studio',
-            sector: 'Fictional celebration cake studio concept',
-            images: [
+            "id": "petal-cake-studio",
+            "name": "Petal Cake Studio",
+            "sector": "Fictional celebration cake studio concept",
+            "images": [
               {
-                src: 'img/pc-1.jpg',
-                caption: 'Two-tier floral wedding cake',
-                alt: 'Two-tier textured ivory buttercream wedding cake decorated with fresh peach garden roses, chamomile, and gold leaf on a travertine stand'
+                "src": "img/pc-3.jpg",
+                "caption": "Birthday table",
+                "alt": "Birthday cake with candles on a decorated party table"
               },
               {
-                src: 'img/pc-2.jpg',
-                caption: 'Gift box styled with blooms',
-                alt: 'Hands holding a kraft gift box filled with pastries and fresh peach roses in golden window light'
+                "src": "img/pc-1.jpg",
+                "caption": "Three-tier wedding cake",
+                "alt": "Three-tier white wedding cake with blush pink sugar roses"
               },
               {
-                src: 'img/pc-3.jpg',
-                caption: 'Birthday celebration table',
-                alt: 'Celebration table setting with linen runner, brass candlesticks, vintage cake server, and garden florals'
+                "src": "img/pc-4.jpg",
+                "caption": "Wedding dessert table",
+                "alt": "Wedding dessert table with a tiered cake, macarons, cupcakes and pink flowers at sunset"
               },
               {
-                src: 'img/pc-5.jpg',
-                caption: 'Valentine’s petal detail',
-                alt: 'Intimate close-up of ivory buttercream cake texture adorned with warm blush garden roses and delicate gold leaf'
+                "src": "img/pc-2.jpg",
+                "caption": "Cake box with gold ribbon",
+                "alt": "White cake box tied with a gold satin ribbon"
               },
               {
-                src: 'img/pc-4.jpg',
-                caption: 'Wedding dessert display',
-                alt: 'Warm sunlit window display arranged with fresh garden bouquets and stoneware serving pieces'
+                "src": "img/pc-5.jpg",
+                "caption": "Valentine’s Day cake",
+                "alt": "Heart-shaped cake and pink treats for Valentine’s Day"
               }
             ]
           }
